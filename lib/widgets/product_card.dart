@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:scrapper_app/extensions/extensions.dart';
 import 'package:scrapper_app/screens/details.screen.dart';
-import 'package:scrapper_app/services/data_parser.service.dart';
+import 'package:scrapper_app/model/item.model.dart';
 import '../theme/colors.dart';
-import 'package:html/dom.dart' as dom;
 
 class ProductCard extends StatelessWidget {
-  ProductCard({super.key, required this.element});
+  const ProductCard({super.key, required this.item});
 
-  final dom.Element element;
-  final parser = DataParser();
+  final Item item;
 
   @override
   Widget build(BuildContext context) {
-    final item = parser.toItem(element);
     final theme = Theme.of(context);
     final accent = AppColors.priceGreen;
 
@@ -44,7 +41,7 @@ class ProductCard extends StatelessWidget {
                     child: Image.asset(
                       'lib/assets/images/${item.image?.imageUriFormat}',
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (context, error, stackTrace) => Container(
                         color: AppColors.surfaceVariant,
                         child: Image.asset('lib/assets/images/_placeholder.png'),
                       ),

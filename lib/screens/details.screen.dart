@@ -10,7 +10,6 @@ import '../widgets/app_bottom_nav.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 import 'package:html/dom.dart' as dom;
-import 'package:http/http.dart' as http;
 
 class DetailsScreen extends StatefulWidget {
   const DetailsScreen({super.key, required this.item});
@@ -34,7 +33,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
       return rows;
     } catch (e) {
-      print(e.toString());
+      debugPrint(e.toString());
     }
     return [];
   }
@@ -50,7 +49,6 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
         final dataParser = getIt.get<DataParser>();
         final items = data.map((item) => dataParser.toItem(item)).toList();
-        print(items.length);
         setState(() {
           markets = items;
           dataLoaded = true;
@@ -131,7 +129,7 @@ class _Hero extends StatelessWidget {
             Image.asset(
               'lib/assets/images/${item.image?.imageUriFormat}',
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (context, error, stackTrace) => Container(
                 color: AppColors.surfaceVariant,
                 child: Image.asset('lib/assets/images/_placeholder.png'),
               ),
